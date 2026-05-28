@@ -1,0 +1,286 @@
+/* --- Temel Ayarlar ve Renk Paleti --- */
+:root {
+    --bg-cream: #f4e2c4;
+    --text-dark: #1E5430;
+    --theme-color: #dc7933; /* Varsayılan renk, JS ile değişecek */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Tüm site Montserrat oldu */
+    font-family: 'Montserrat', sans-serif; 
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Ekran Geçiş Mantığı --- */
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 480px;
+    padding: 2rem;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Ekran 1: Renk Seçimi ve Logo --- */
+
+/* Logo için ayarlar */
+.project-logo {
+    max-width: 160px; 
+    height: auto;
+    /* Alttaki boşluğu 15px'den 30px'e çıkardık */
+    margin: 0 auto 30px auto; 
+    display: block;
+}
+
+/* Alt Slogan Ayarları */
+.slogan {
+    font-size: 1.1rem;
+    font-weight: 500;
+    font-style: italic; 
+    color: #4a6b53; 
+    /* Başlıkla arasındaki boşluğu 20px'den 35px'e çıkardık */
+    margin-bottom: 35px; 
+    letter-spacing: 0.5px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 3rem;
+    color: var(--text-dark);
+    line-height: 1.1;
+}
+
+/* Yuvarlakların üst üste bineceği alan */
+.palette-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+}
+
+/* Tüm Dairelerin Ortak Premium Ayarları */
+.color-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4); 
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    
+    /* --- SİHİRLİ VE KESİN ÇÖZÜM ALANI --- */
+    /* Tarayıcının inatçı buton tasarımlarını (mavi çizgileri) tamamen sıfırlarız */
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none !important; 
+    -webkit-tap-highlight-color: transparent !important; 
+
+    /* Geçişi 'all' yaparak hiçbir özelliğin pat diye değişmemesini garanti altına alıyoruz */
+    transition: all 0.4s ease; 
+    
+    /* Nefes alma (süzülme) animasyonu */
+    animation: floating 6s ease-in-out infinite; 
+}
+
+/* Tıklama, basılı tutma veya klavye odağında çıkan mavi çizgileri kesin olarak yokediyoruz */
+.color-circle:focus,
+.color-circle:active,
+.color-circle:focus-visible {
+    outline: none !important;
+}
+
+/* Hover (Üzerine Gelme/Dokunma) Durumu */
+.color-circle:hover, .color-circle:active {
+    transform: scale(1.08); 
+    z-index: 10 !important;
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* --- Her Renk İçin Özel Işık, Boyut ve Konum Ayarları --- */
+
+/* Mavi */
+.color-blue {
+    width: 170px;
+    height: 170px;
+    top: 0;
+    left: 50px;
+    /* Düz renk yerine hafif açılıktan koyuluğa geçiş */
+    background: linear-gradient(135deg, #a6cbe8, #8CBAE0);
+    /* Kendi renginde yumuşak bir ışık yayılımı (glow) */
+    box-shadow: 0 15px 35px rgba(140, 186, 224, 0.5);
+    z-index: 2;
+    animation-delay: 0s; /* Harekete hemen başlar */
+}
+
+/* Turuncu */
+.color-orange {
+    width: 120px;
+    height: 120px;
+    top: 70px;
+    left: -10px;
+    background: linear-gradient(135deg, #ed9b74, #DE7E4C);
+    box-shadow: 0 15px 35px rgba(222, 126, 76, 0.4);
+    z-index: 3;
+    animation-delay: -1.5s; /* Harekete farklı zamanda başlar ki asimetrik dursun */
+}
+
+/* Koyu Yeşil */
+.color-darkgreen {
+    width: 130px;
+    height: 130px;
+    bottom: 20px;
+    left: 40px;
+    background: linear-gradient(135deg, #2f7a49, #1E5430);
+    box-shadow: 0 15px 35px rgba(30, 84, 48, 0.4);
+    z-index: 1; 
+    animation-delay: -3s;
+}
+
+/* Açık Yeşil */
+.color-lightgreen {
+    width: 90px;
+    height: 90px;
+    bottom: 40px;
+    right: 10px;
+    background: linear-gradient(135deg, #aee051, #8FBE3A);
+    box-shadow: 0 15px 35px rgba(143, 190, 58, 0.4);
+    z-index: 4;
+    animation-delay: -4.5s;
+}
+
+/* --- Ekran 2: Form (Modern & Minimalist) --- */
+.form-container {
+    /* Glassmorphism (Cam Efekti) Ayarları */
+    background: rgba(255, 255, 255, 0.4); /* Yarı şeffaf beyaz zemin (0.4 değerini artırıp azaltarak şeffaflığı ayarlayabilirsin) */
+    backdrop-filter: blur(12px); /* Arkadaki zemini flulaştırma */
+    -webkit-backdrop-filter: blur(12px); /* Safari tarayıcısı uyumluluğu için */
+    border: 1px solid rgba(255, 255, 255, 0.6); /* Cama ekstra parlaklık hissi veren çok ince beyaz bir çerçeve */
+    
+    padding: 2.5rem 2rem;
+    border-radius: 30px; 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05); /* Gölgelendirmeyi biraz yumuşattık */
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.form-title {
+    margin-bottom: 30px; 
+    color: var(--theme-color); /* <--- Sabit renk yerine tekrar dinamik tema rengini verdik */
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: left; 
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    margin-left: 15px; 
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--theme-color); /* <--- Burayı da dinamik tema rengi yaptık */
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 25px; 
+    /* Şeffaflık ve Cam Efekti Ayarları */
+    background-color: rgba(255, 255, 255, 0.3); /* Çok hafif şeffaf beyaz */
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Kenar çizgisini de şeffaflaştırdık */
+    backdrop-filter: blur(4px); /* Kutucuğun arkasına da minik bir buğulanma kattık */
+    -webkit-backdrop-filter: blur(4px); /* Safari uyumluluğu */
+    
+    border-radius: 50px; 
+    font-size: 1rem;
+    color: var(--text-dark); /* İçine yazılan yazının rengi */
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Kullanıcı yazı yazmak için tıkladığında (Focus) */
+.form-group input:focus {
+    background-color: rgba(255, 255, 255, 0.6); /* Tıklanınca biraz daha belirginleşip okumayı kolaylaştırır */
+    border-color: var(--theme-color);
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.03); 
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    background-color: var(--theme-color); /* Seçilen festival rengini alır */
+    color: white;
+    border: none;
+    border-radius: 50px; /* Buton da inputlar gibi hap formunda */
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.submit-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- Ekran 3: Bilet Gösterimi --- */
+.ticket-title {
+    margin-bottom: 20px;
+}
+
+.ticket-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.ticket-img {
+    width: 100%;
+    display: block;
+    height: auto;
+}
+
+.ticket-name {
+    position: absolute;
+    bottom: 15px; /* Yazıyı en alt kenara iter */
+    left: 15px; /* Yazıyı tam sol kenara hizalar */
+    font-size: 1.1rem; /* Tasarıma daha uygun, zarif bir boyut */
+    font-weight: 800;
+    color: var(--theme-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: var(--bg-cream); /* Arkaplanı net krem rengi yapar */
+    padding: 6px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Biletten hafifçe ayrışması için çok yumuşak bir gölge */
+}

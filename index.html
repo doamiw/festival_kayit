@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TÜKAP - Dijital Bilet</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="screen-color" class="screen active">
+        <img src="logo.png" alt="Proje Logosu" class="project-logo">
+        <p class="slogan">Anadolu'dan esen kültür rüzgarı</p>
+        <h1>Festival Rengini Seç!</h1>
+        
+        <div class="palette-container">
+        <button class="color-circle color-orange" data-color="#DE7E4C" data-ticket="giris1.png"></button>
+        <button class="color-circle color-blue" data-color="#8CBAE0" data-ticket="giris2.png"></button>
+        <button class="color-circle color-darkgreen" data-color="#1E5430" data-ticket="giris3.png"></button>
+        <button class="color-circle color-lightgreen" data-color="#8FBE3A" data-ticket="giris4.png"></button>
+    </div>
+</div>
+
+    <div id="screen-form" class="screen">
+        <div class="form-container">
+            <h2 class="form-title">Kayıt Ol</h2>
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="fname">İsim</label>
+                    <input type="text" id="fname" required placeholder="Adınız">
+                </div>
+                <div class="form-group">
+                    <label for="lname">Soyisim</label>
+                    <input type="text" id="lname" required placeholder="Soyadınız">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" required placeholder="ornek@mail.com">
+                </div>
+                <button type="submit" class="submit-btn">Biletimi Oluştur</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="screen-ticket" class="screen">
+        <div class="ticket-wrapper">
+            <img id="final-ticket-img" class="ticket-img" src="" alt="Festival Bileti">
+            <div id="final-ticket-name" class="ticket-name">İSİM SOYİSİM</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
